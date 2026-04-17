@@ -1,19 +1,21 @@
-# Gloo Gateway - Gloo Portal Controller Crash
+# Enterprise kgateway - Portal - Multiple APIDocs servedBy same Service
 
 ## Installation
 
 Install Gloo Gateway:
 ```
 cd install
-./install-gloo-gateway-with-helm.sh
+./install-ent-kgateway-with-helm.sh
+./install-portal-with-helm.sh
 ```
 
 > [!NOTE]
-> The Gloo Gateway version that will be installed is set in a variable at the top of the `install/install-gloo-edge-enterprise-with-helm.sh` installation script.
+> The Enterprise kgateway version that will be installed is set in a variable in the `install/env.sh` file.
 
 This will install:
-- Gloo Gateway control plane
-- Gloo Gateway gateway-proxy in the `ingress-gw` namespace.
+- Enterprise kgateway control plane
+- Portal control plane
+- Enterprise kgateway gateway-proxy in the `ingress-gw` namespace.
 
 ## Setup the environment
 
@@ -30,22 +32,27 @@ Access Quarkus ApiProduct:
 curl -v -X 'GET' 'http://api.example.com/quarkus/v1/hello/World'
 ```
 
+Check that the ApiProduct is properly processed and a stitched ApiDoc has been created.
+
+```
+kubectl get apidoc -A | grep -i stitched
+```
+
 ## Trigger Issue
 
-The issue where the Gloo controller crashes with a:
+When you create a new ApiDoc that is `servedBy` the same Service, the stitched ApiDoc is removed.
 
-```
-panic: runtime error: invalid memory address or nil pointer dereference
-```
 
-can be triggered by applying the second `ApiSchemaDiscovery`, pointing at another OpenAPI Spec of the same Quarkus service.
+This can be triggered by applying the second `ApiSchemaDiscovery`, pointing at another OpenAPI Spec of the same Quarkus service.
 
 ```
 kubectl apply -f apis/quarkus/quarkus-v2-apischemadiscovery.yaml
 ```
 
-Note that Quarkus service actually implements both the OpenAPI spec fetched by `quarkus-v1-apischemadiscovery.yaml` and `quarkus-v2-apischemadiscovery.yaml` CRs. Nevertheless having the 2 `ApiDocs` point to the same K8S Service crashes the Gloo controller.
+Note that Quarkus service actually implements both the OpenAPI spec fetched by `quarkus-v1-apischemadiscovery.yaml` and `quarkus-v2-apischemadiscovery.yaml` CRs. Nevertheless having the 2 `ApiDocs` point to the same K8S Service causes the stitched schema to be removed
 
 ```
-kubectl -n gloo-system logs deployment/gloo
+kubectl get apidoc -A | grep -i stitched
 ```
+
+This should give you an empty result.

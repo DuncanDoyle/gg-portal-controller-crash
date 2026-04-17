@@ -1,0 +1,7 @@
+#!/bin/sh
+
+pushd ..
+
+kubectl apply -f portal/portal.yaml
+
+popd

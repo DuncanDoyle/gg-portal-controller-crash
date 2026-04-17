@@ -1,18 +1,13 @@
-apiVersion: portal.gloo.solo.io/v1
-kind: ApiSchemaDiscovery
+apiVersion: portal.solo.io/v1alpha1
+kind: ApiDoc
 metadata:
   name: quarkus-v1-apischemadiscovery
   namespace: quarkus
 spec:
-  openapi:
-    fetchEndpoint:
-      url: http://quarkus.quarkus.svc.cluster.local:8000/openapi-v1.json
-      retryDelay: "1s"
-      pullAttempts: 30
-      useBackoff: false
+  source:
+    url:
+      endpoint: http://quarkus.quarkus.svc.cluster.local:8000/openapi-v1.json
   servedBy:
-    - targetRef:
-        kind: Service
-        name: quarkus
-        namespace: quarkus
-      port: 8000
+    name: quarkus
+    namespace: quarkus
+    port: 8000

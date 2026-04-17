@@ -1,0 +1,14 @@
+apiVersion: portal.solo.io/v1alpha1
+kind: Portal
+metadata:
+  name: portal
+  namespace: kgateway-system
+spec:
+  # parametersRef:
+  #   name: portal-params   # name of your PortalParameters CR
+  # Controls whether the portal is publicly accessible without authentication.
+  visibility:
+    public: true
+  apiProductRefs:
+  - name: quarkus-v1
+    namespace: quarkus

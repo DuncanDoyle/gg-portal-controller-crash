@@ -1,11 +1,14 @@
 #!/bin/bash
 
-# export K8S_GATEWAY_API_VERSION=v1.1.0
-export K8S_GATEWAY_API_VERSION=v1.2.1
+export ENT_KGATEWAY_VERSION="2.2.0-beta.18"
+export ENT_KGATEWAY_HELM_VALUES_FILE="ent-kgateway-helm-values.yaml"
+export PORTAL_VERSION="2.2.0-beta.18"
+export K8S_GW_API_VERSION="v1.4.1"
 
-export GLOO_GATEWAY_VERSION="1.20.3"
+export ENT_KGATEWAY_SYSTEM_NAMESPACE="kgateway-system"
+export PORTAL_NAMESPACE="kgateway-system"
 
-export DEV_VERSION=false
-export GLOO_GATEWAY_HELM_VALUES_FILE="gloo-gateway-helm-values.yaml"
+export PORTAL_HOST=developer.example.com
 
-export GATEWAY_NAMESPACE=gloo-system
+export KEYCLOAK_HOST=keycloak.example.com
+export KC_ADMIN_PASS=admin
